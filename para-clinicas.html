@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14304f">
+<meta name="description" content="Avaliação cognitiva adaptativa no tablet, com relatório, devolutiva e exercícios em casa. Ferramenta complementar para psicólogos e clínicas.">
+<meta property="og:title" content="NeuroTrilha para Clínicas">
+<meta property="og:description" content="Avaliação cognitiva adaptativa no tablet, com relatório, devolutiva e exercícios em casa. Ferramenta complementar para psicólogos e clínicas.">
+<meta property="og:image" content="https://rmd-neurotrilha.github.io/apresentacao/crianca.png">
+<meta property="og:url" content="https://rmd-neurotrilha.github.io/para-clinicas.html">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="icones/marca.svg"><link rel="apple-touch-icon" href="icones/icone-apple-180.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>NeuroTrilha para Clínicas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: página de venda na identidade do NeuroTrilha (azul-noite com estrela amarela). A abertura mostra a tela calma que a criança vê; depois faixas claras, conteúdo em 1040px. */
+:root {
+  --bg: #f4f7fb; --bg-2: #eaf1fa; --sup: #ffffff; --tx: #172438; --tx2: #4a5b72; --linha: #dbe4ef;
+  --noite: #14304f; --noite-tx: #ffffff; --noite-tx2: #dce6f2; --azul: #2563a8; --azul-fundo: #eaf1fa; --sol: #f6c453; --sol-tx: #172438; --ok: #087764; --ok-fundo: #e0f4ef; --nota: #fff3d6; --nota-tx: #6b4a0f;
+  --f-titulo: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1d2e; --bg-2: #132741; --sup: #17304d; --tx: #eef3f9; --tx2: #b9cce3; --linha: #24476e;
+  --noite: #0b1726; --azul: #7fb2ec; --azul-fundo: #1c3d63; --ok: #5ed3b8; --ok-fundo: #123a33; --nota: #3a3016; --nota-tx: #f6dc9a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1d2e; --bg-2: #132741; --sup: #17304d; --tx: #eef3f9; --tx2: #b9cce3; --linha: #24476e;
+  --noite: #0b1726; --azul: #7fb2ec; --azul-fundo: #1c3d63; --ok: #5ed3b8; --ok-fundo: #123a33; --nota: #3a3016; --nota-tx: #f6dc9a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--tx); font-family: var(--f-texto); font-size: 17px; line-height: 1.6; }
+.faixa { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 56px; }
+.faixa > div { max-width: 1040px; margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.faixa.alt { background: var(--bg-2); }
+h1, h2, h3 { font-family: var(--f-titulo); font-weight: 900; line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(34px, 6.5vw, 56px); }
+h2 { font-size: clamp(27px, 4.4vw, 38px); }
+h3 { font-size: 20px; font-weight: 800; }
+p { margin: 0; max-width: 62ch; }
+.eti { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; color: var(--azul); }
+.fraco { color: var(--tx2); }
+.topo { background: radial-gradient(900px 500px at 10% -10%, #24507f 0, transparent 60%), var(--noite); color: var(--noite-tx);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 36px); }
+.topo > div { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 36px; align-items: center; }
+@media (max-width: 860px) { .topo > div { grid-template-columns: minmax(0, 1fr); } }
+.topo-txt { display: grid; gap: 18px; min-width: 0; }
+.marca { display: flex; align-items: center; gap: 10px; font-family: var(--f-titulo); font-weight: 900; font-size: 22px; }
+.marca svg { width: 40px; height: 40px; flex: none; }
+.marca small { display: block; font-family: var(--f-texto); font-weight: 600; font-size: 12px; color: var(--noite-tx2); }
+.topo h1 span { color: var(--sol); }
+.topo p { color: var(--noite-tx2); font-size: 19px; }
+.complementar { border-left: 4px solid var(--sol); padding-left: 12px; font-size: 15px; color: var(--noite-tx2); }
+.vitrine { background: #fff; border-radius: 22px; padding: 8px; box-shadow: 0 30px 80px rgba(5, 15, 30, .45); max-width: 100%; }
+.vitrine img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.bt { display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 16px; font-weight: 800; text-decoration: none; font-size: 16px; }
+.bt.sol { background: var(--sol); color: var(--sol-tx); }
+.bt.claro { background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .3); }
+.bt.azul { background: var(--azul); color: var(--sup); }
+.bt:focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
+ol.passos { list-style: none; margin: 0; padding: 0; counter-reset: p; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+ol.passos li { counter-increment: p; background: var(--sup); border-radius: 20px; padding: 22px; display: grid; gap: 6px; align-content: start; border: 1px solid var(--linha); }
+ol.passos li::before { content: counter(p); width: 42px; height: 42px; border-radius: 14px; background: var(--azul-fundo); color: var(--azul); display: grid; place-items: center; font-weight: 900; font-size: 19px; font-family: var(--f-titulo); }
+.duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+@media (max-width: 860px) { .duas { grid-template-columns: minmax(0, 1fr); } }
+.lista { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.recebe { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.recebe div { background: var(--sup); border: 1px solid var(--linha); border-radius: 20px; padding: 22px; display: grid; gap: 6px; align-content: start; }
+.areas { display: flex; flex-wrap: wrap; gap: 8px; }
+.areas span { background: var(--sup); border: 1px solid var(--linha); border-radius: 99px; padding: 6px 14px; font-size: 15px; font-weight: 600; }
+.planos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.plano { background: var(--sup); border: 1px solid var(--linha); border-radius: 20px; padding: 22px; display: grid; gap: 10px; align-content: start; }
+.plano.dest { border: 2px solid var(--azul); }
+.plano .p { font-family: var(--f-titulo); font-size: 34px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.plano .p small { font-size: 15px; color: var(--tx2); font-family: var(--f-texto); font-weight: 600; }
+.plano ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
+.selo { justify-self: start; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 99px; background: var(--azul); color: var(--sup); }
+.oferta { border-radius: 20px; padding: 22px; background: var(--nota); color: var(--nota-tx); display: grid; gap: 6px; }
+.oferta b { font-family: var(--f-titulo); font-size: 22px; }
+.calc { background: var(--sup); border: 1px solid var(--linha); border-radius: 20px; padding: clamp(18px, 4vw, 30px); display: grid; gap: 16px; }
+.calc label { font-weight: 700; display: grid; gap: 8px; }
+.calc output { font-family: var(--f-titulo); font-size: 34px; font-weight: 900; color: var(--azul); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--azul); height: 32px; }
+.res { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.res div { background: var(--bg); border-radius: 14px; padding: 14px; display: grid; gap: 2px; }
+.res div.verde { background: var(--ok-fundo); }
+.res b { font-family: var(--f-titulo); font-size: 26px; font-variant-numeric: tabular-nums; }
+.res div.verde b { color: var(--ok); }
+.miudo { font-size: 14px; color: var(--tx2); }
+.limites { background: var(--sup); border: 1px solid var(--linha); border-radius: 20px; padding: 22px; display: grid; gap: 10px; }
+.contato { display: grid; gap: 14px; justify-items: start; }
+.fone { font-family: var(--f-titulo); font-size: clamp(28px, 6vw, 40px); font-weight: 900; user-select: all; }
+footer { padding-block: 28px; text-align: center; color: var(--tx2); font-size: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+</style>
+</head>
+<body>
+<header class="faixa topo"><div>
+  <div class="topo-txt">
+    <div class="marca"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2563A8"/><circle cx="12" cy="35" r="2.6" fill="#fff"/><circle cx="18" cy="29" r="2.6" fill="#fff"/><circle cx="24" cy="23" r="2.6" fill="#fff"/><path d="M34 8l2.6 5.4 5.9.8-4.3 4.1 1 5.8L34 21.3 28.8 24l1-5.8-4.3-4.1 5.9-.8z" fill="#F6C453"/></svg><span>NeuroTrilha<small>uma solução RMD</small></span></div>
+    <h1>Avaliação cognitiva que <span>se adapta</span> a cada criança</h1>
+    <p>No tablet, no celular ou no computador. As tarefas começam fáceis e a dificuldade sobe ou desce sozinha. Você acompanha ao vivo e recebe o relatório pronto no fim.</p>
+    <p class="complementar">Ferramenta complementar: o NeuroTrilha mede e organiza o desempenho. Quem interpreta e diagnostica é o profissional.</p>
+    <div class="botoes">
+      <a class="bt sol" href="#contato">Testar grátis por 14 dias</a>
+      <a class="bt claro" href="https://rmd-neurotrilha.github.io/apresentacao.html">Ver a apresentação</a>
+    </div>
+  </div>
+  <div class="vitrine"><img src="apresentacao/crianca.png" alt="Tela do NeuroTrilha que a criança vê: uma pergunta por vez, figuras grandes e os botões Calmo e Ouvir" width="900" height="625"></div>
+</div></header>
+
+<section class="faixa"><div>
+  <span class="eti">Como funciona</span>
+  <h2>Três passos, sem instalar nada complicado</h2>
+  <ol class="passos">
+    <li><h3>Cadastre o paciente</h3><p class="fraco">Ficha, anamnese e termo de consentimento assinado na própria tela.</p></li>
+    <li><h3>Envie para o tablet</h3><p class="fraco">O tablet mostra um código. Você digita no seu celular ou computador e a aplicação começa.</p></li>
+    <li><h3>Acompanhe e conclua</h3><p class="fraco">Veja cada resposta ao vivo, ajuste o nível se precisar e receba o relatório no fim.</p></li>
+  </ol>
+</div></section>
+
+<section class="faixa alt"><div class="duas">
+  <div style="display:grid;gap:16px;min-width:0">
+    <span class="eti">Pensado para crianças</span>
+    <h2>Telas calmas, inclusive para autistas</h2>
+    <ul class="lista">
+      <li>Uma tarefa por vez, sempre no mesmo lugar</li>
+      <li>Botões e figuras grandes, iguais em qualquer aparelho</li>
+      <li>Modo calmo: cores suaves e nada se mexe</li>
+      <li>Instruções faladas, com o botão "Ouvir de novo"</li>
+      <li>Sem som de susto e sem nada piscando</li>
+    </ul>
+  </div>
+  <div class="vitrine"><img src="apresentacao/relatorio.png" alt="Gráfico do NeuroTrilha com a evolução por área ao longo das avaliações e dos exercícios em casa, com dados de exemplo" width="900" height="563"></div>
+</div></section>
+
+<section class="faixa"><div>
+  <span class="eti">O que você recebe</span>
+  <h2>Menos tempo com papel, mais tempo com o paciente</h2>
+  <div class="recebe">
+    <div><h3>Relatório completo</h3><p class="fraco">Perfil por área (modelo CHC), índices, validade da aplicação, análise de erros e síntese para você revisar.</p></div>
+    <div><h3>Laudo e devolutiva</h3><p class="fraco">Rascunho do laudo no modelo da Resolução CFP 06/2019 e devolutiva em linguagem simples, com o logo da sua clínica.</p></div>
+    <div><h3>Família pelo WhatsApp</h3><p class="fraco">Link da devolutiva (sem números) e exercícios para fazer em casa, com o resultado voltando para você.</p></div>
+    <div><h3>Evolução no tempo</h3><p class="fraco">Gráfico de cada área entre avaliações e exercícios, mostrando quando a mudança é confiável.</p></div>
+    <div><h3>Questionários pelo link</h3><p class="fraco">SNAP-IV, ASRS, PHQ-9, GAD-7, M-CHAT-R, Vanderbilt e Autonomia, respondidos por pais e professores.</p></div>
+    <div><h3>Segurança e LGPD</h3><p class="fraco">Cada profissional vê só os seus pacientes. Verificação em duas etapas, registro de acessos e cópia diária. A RMD não vê pacientes.</p></div>
+  </div>
+  <h3 style="margin-top:8px">Áreas avaliadas</h3>
+  <div class="areas">
+    <span>Raciocínio fluido</span><span>Memória de trabalho</span><span>Visuoespacial</span><span>Velocidade de processamento</span><span>Vocabulário e conhecimento</span><span>Raciocínio quantitativo</span><span>Atenção e funções executivas</span><span>Memória de palavras e figuras</span><span>Leitura, escrita e matemática</span><span>Linguagem e teoria da mente</span><span>Coordenação e tempo de reação</span><span>Orientação</span>
+  </div>
+</div></section>
+
+<section class="faixa alt" id="planos"><div>
+  <span class="eti">Planos</span>
+  <h2>Escolha pelo número de pacientes</h2>
+  <div class="planos">
+    <div class="plano"><h3>Essencial</h3><div class="p">R$ 79 <small>/mês</small></div><ul><li>Até 30 pacientes</li><li>Avaliação adaptativa no tablet</li><li>Relatório, laudo e parecer</li><li>Logo e dados da clínica</li></ul></div>
+    <div class="plano dest"><span class="selo">Mais indicado</span><h3>Profissional</h3><div class="p">R$ 129 <small>/mês</small></div><ul><li>Até 80 pacientes</li><li>Tudo do Essencial</li><li>Devolutiva para a família pelo WhatsApp</li><li>Exercícios em casa com retorno</li></ul></div>
+    <div class="plano"><h3>Completo</h3><div class="p">R$ 189 <small>/mês</small></div><ul><li>Pacientes sem limite</li><li>Tudo do Profissional</li><li>Questionários para pais e professores</li></ul></div>
+  </div>
+  <p class="fraco">Valor por profissional. Pagando o ano, você paga 10 meses e usa 12. Clínica com 2 a 4 profissionais: 10% de desconto em cada conta; 5 ou mais: 20%.</p>
+  <div class="oferta"><b>Lançamento: metade do preço nos 3 primeiros meses</b><span>Para os 20 primeiros profissionais que assinarem. O Profissional sai por R$ 64,50 por mês nesse período. Antes disso, teste grátis por 14 dias com até 5 pacientes.</span></div>
+</div></section>
+
+<section class="faixa"><div>
+  <span class="eti">Faça a conta</span>
+  <h2>Quanto sai por paciente</h2>
+  <div class="calc">
+    <label for="pac">Pacientes que você avalia ou acompanha por mês
+      <output id="pacTxt" for="pac">20</output>
+      <input type="range" id="pac" min="2" max="120" step="1" value="20">
+    </label>
+    <div class="res" aria-live="polite">
+      <div><span>Plano indicado</span><b id="rPlano"></b></div>
+      <div><span>Mensalidade</span><b id="rMes"></b></div>
+      <div class="verde"><span>Custo por paciente</span><b id="rPac"></b></div>
+    </div>
+    <p class="miudo">A conta divide a mensalidade pelo número de pacientes. Os planos têm limite de fichas: até 30 no Essencial, até 80 no Profissional e sem limite no Completo.</p>
+  </div>
+</div></section>
+
+<section class="faixa alt"><div>
+  <span class="eti">Com transparência</span>
+  <h2>O que o NeuroTrilha é e o que não é</h2>
+  <div class="limites">
+    <p><b>É</b> uma ferramenta de apoio: aplica tarefas adaptativas, organiza os resultados, acompanha a evolução e prepara os documentos para você revisar.</p>
+    <p><b>Não</b> faz diagnóstico, não dá QI e não é teste psicológico aprovado no SATEPSI. Use junto com os instrumentos que você já aplica.</p>
+    <p class="fraco">O sistema está em fase de testes e as referências por idade ainda são provisórias. <a href="https://rmd-neurotrilha.github.io/fundamentacao.html">Leia a fundamentação e os limites</a>.</p>
+  </div>
+</div></section>
+
+<section class="faixa" id="contato"><div class="contato">
+  <span class="eti">Fale com a RMD</span>
+  <h2>Teste grátis por 14 dias</h2>
+  <p class="fraco">Chame no WhatsApp. A RMD libera o seu acesso e mostra o sistema em 15 minutos, no seu tablet ou no nosso.</p>
+  <span class="fone">(79) 98865-3766</span>
+  <a class="bt azul" href="https://wa.me/5579988653766?text=Ol%C3%A1!%20Quero%20testar%20o%20NeuroTrilha%20na%20minha%20cl%C3%ADnica.">Chamar no WhatsApp</a>
+</div></section>
+
+<footer>NeuroTrilha · uma solução RMD · Aracaju, Sergipe · <a href="https://rmd-neurotrilha.github.io/termos.html">Termos de uso</a> · <a href="https://rmd-neurotrilha.github.io/privacidade.html">Privacidade</a></footer>
+
+<script>
+(function () {
+  var r = document.getElementById("pac");
+  function reais(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+  function calc() {
+    var n = Number(r.value), pl = n <= 30 ? ["Essencial", 79] : n <= 80 ? ["Profissional", 129] : ["Completo", 189];
+    document.getElementById("pacTxt").textContent = n;
+    document.getElementById("rPlano").textContent = pl[0];
+    document.getElementById("rMes").textContent = reais(pl[1]);
+    document.getElementById("rPac").textContent = reais(pl[1] / n);
+  }
+  r.addEventListener("input", calc);
+  calc();
+})();
+</script>
+</body>
+</html>
